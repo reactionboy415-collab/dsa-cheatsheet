@@ -46,6 +46,9 @@ def build_prefix_sum_2d(matrix):
     Returns:
         2D prefix sum matrix (1-indexed)
     """
+    if not matrix or not matrix[0]:
+        return [[0]]
+        
     rows, cols = len(matrix), len(matrix[0])
     prefix = [[0] * (cols + 1) for _ in range(rows + 1)]
     
@@ -68,8 +71,12 @@ def range_sum_2d(prefix, row1, col1, row2, col2):
         row2, col2: Bottom-right corner (inclusive)
     
     Returns:
-        Sum of elements in rectangle
+        Sum of elements in rectangle. Returns 0 if indices are invalid or matrix was empty.
     """
+    if not prefix or len(prefix) <= 1 or len(prefix[0]) <= 1:
+        return 0
+    if row1 < 0 or col1 < 0 or row2 + 1 >= len(prefix) or col2 + 1 >= len(prefix[0]) or row1 > row2 or col1 > col2:
+        return 0
     return (prefix[row2 + 1][col2 + 1] - 
             prefix[row1][col2 + 1] - 
             prefix[row2 + 1][col1] + 
@@ -234,6 +241,12 @@ if __name__ == "__main__":
     prefix_2d = build_prefix_sum_2d(matrix)
     print(f"2D Range sum [0,0] to [1,1]: {range_sum_2d(prefix_2d, 0, 0, 1, 1)}")
     
+    # Test edge cases for 2D prefix sum
+    print(f"Empty matrix sum: {range_sum_2d(build_prefix_sum_2d([]), 0, 0, 0, 0)}")
+    print(f"Zero-column matrix sum: {range_sum_2d(build_prefix_sum_2d([[], []]), 0, 0, 1, 0)}")
+    single_cell_prefix = build_prefix_sum_2d([[5]])
+    print(f"Single cell [0,0] to [0,0]: {range_sum_2d(single_cell_prefix, 0, 0, 0, 0)}")
+
     # Test subarray sum equals k
     nums = [1, 1, 1]
     k = 2
