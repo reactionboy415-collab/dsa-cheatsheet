@@ -59,11 +59,11 @@ public:
     }
     
     // Subarray sum equals K
-    int subarraySum(vector<int>& nums, int k) {
+    long long subarraySum(vector<int>& nums, int k) {
         unordered_map<int, int> prefixCount;
         prefixCount[0] = 1;
         
-        int count = 0;
+        long long count = 0;
         int prefixSum = 0;
         
         for (int num : nums) {
@@ -77,11 +77,11 @@ public:
     }
     
     // Subarray sum divisible by K
-    int subarraysDivByK(vector<int>& nums, int k) {
+    long long subarraysDivByK(vector<int>& nums, int k) {
         unordered_map<int, int> remainderCount;
         remainderCount[0] = 1;
         
-        int count = 0;
+        long long count = 0;
         int prefixSum = 0;
         
         for (int num : nums) {
@@ -166,20 +166,20 @@ public:
     };
     
     // Count number of nice subarrays
-    int numberOfSubarrays(vector<int>& nums, int k) {
-        unordered_map<int, int> count;
-        count[0] = 1;
+    long long numberOfSubarrays(vector<int>& nums, int k) {
+        unordered_map<int, int> countMap;
+        countMap[0] = 1;
         
-        int result = 0;
+        long long result = 0;
         int oddCount = 0;
         
         for (int num : nums) {
             if (num % 2 == 1) oddCount++;
             
-            if (count.find(oddCount - k) != count.end()) {
-                result += count[oddCount - k];
+            if (countMap.find(oddCount - k) != countMap.end()) {
+                result += countMap[oddCount - k];
             }
-            count[oddCount]++;
+            countMap[oddCount]++;
         }
         return result;
     }
@@ -242,10 +242,11 @@ int findMaxLength(vector<int>& nums) {
 }
 
 // LeetCode 560: Subarray Sum Equals K
-int subarraySum(vector<int>& nums, int k) {
+long long subarraySum(vector<int>& nums, int k) {
     unordered_map<int, int> prefixCount;
     prefixCount[0] = 1;
-    int count = 0, prefixSum = 0;
+    long long count = 0;
+    int prefixSum = 0;
     for (int num : nums) {
         prefixSum += num;
         if (prefixCount.count(prefixSum - k)) {
@@ -291,6 +292,10 @@ int main() {
     };
     auto prefix2D = ps.build2DPrefixSum(matrix);
     cout << "2D range sum: " << ps.rangeSum2D(prefix2D, 2, 1, 4, 3) << endl;
+    
+    // Test large case (overflow check)
+    vector<int> largeNums(100000, 0);
+    cout << "Large test (10^5 zeros, sum 0): " << ps.subarraySum(largeNums, 0) << endl;
     
     return 0;
 }
