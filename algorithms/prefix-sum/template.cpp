@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <unordered_map>
+#include <algorithm>
 using namespace std;
 
 class PrefixSum {
@@ -36,6 +37,7 @@ public:
     
     // 2D Prefix Sum
     vector<vector<int>> build2DPrefixSum(vector<vector<int>>& matrix) {
+        if (matrix.empty() || matrix[0].empty()) return {{0}};
         int m = matrix.size();
         int n = matrix[0].size();
         vector<vector<int>> prefix(m + 1, vector<int>(n + 1, 0));
@@ -52,6 +54,8 @@ public:
     }
     
     int rangeSum2D(vector<vector<int>>& prefix, int row1, int col1, int row2, int col2) {
+        if ((int)prefix.size() <= 1 || (int)prefix[0].size() <= 1) return 0;
+        if (row1 < 0 || col1 < 0 || row2 + 1 >= (int)prefix.size() || col2 + 1 >= (int)prefix[0].size() || row1 > row2 || col1 > col2) return 0;
         return prefix[row2 + 1][col2 + 1] - 
                prefix[row1][col2 + 1] - 
                prefix[row2 + 1][col1] + 
@@ -102,7 +106,7 @@ public:
         remainderIndex[0] = -1;
         
         int prefixSum = 0;
-        for (int i = 0; i < nums.size(); i++) {
+        for (int i = 0; i < (int)nums.size(); i++) {
             prefixSum += nums[i];
             int remainder = k == 0 ? prefixSum : prefixSum % k;
             
@@ -143,6 +147,10 @@ public:
         
     public:
         NumMatrix(vector<vector<int>>& matrix) {
+            if (matrix.empty() || matrix[0].empty()) {
+                prefix = {{0}};
+                return;
+            }
             int m = matrix.size();
             int n = matrix[0].size();
             prefix = vector<vector<int>>(m + 1, vector<int>(n + 1, 0));
@@ -158,6 +166,8 @@ public:
         }
         
         int sumRegion(int row1, int col1, int row2, int col2) {
+            if ((int)prefix.size() <= 1 || (int)prefix[0].size() <= 1) return 0;
+            if (row1 < 0 || col1 < 0 || row2 + 1 >= (int)prefix.size() || col2 + 1 >= (int)prefix[0].size() || row1 > row2 || col1 > col2) return 0;
             return prefix[row2 + 1][col2 + 1] - 
                    prefix[row1][col2 + 1] - 
                    prefix[row2 + 1][col1] + 
@@ -190,7 +200,7 @@ public:
         prefixIndex[0] = -1;
         
         int prefixSum = 0;
-        for (int i = 0; i < nums.size(); i++) {
+        for (int i = 0; i < (int)nums.size(); i++) {
             prefixSum += nums[i];
             
             if (prefixIndex.find(prefixSum - target) != prefixIndex.end()) {
@@ -209,7 +219,7 @@ public:
         int maxLen = 0;
         int prefixSum = 0;
         
-        for (int i = 0; i < nums.size(); i++) {
+        for (int i = 0; i < (int)nums.size(); i++) {
             prefixSum += nums[i];
             
             if (prefixIndex.find(prefixSum - k) != prefixIndex.end()) {
@@ -230,7 +240,7 @@ int findMaxLength(vector<int>& nums) {
     unordered_map<int, int> map;
     map[0] = -1;
     int maxLen = 0, count = 0;
-    for (int i = 0; i < nums.size(); i++) {
+    for (int i = 0; i < (int)nums.size(); i++) {
         count += nums[i] == 1 ? 1 : -1;
         if (map.count(count)) {
             maxLen = max(maxLen, i - map[count]);
@@ -292,5 +302,18 @@ int main() {
     auto prefix2D = ps.build2DPrefixSum(matrix);
     cout << "2D range sum: " << ps.rangeSum2D(prefix2D, 2, 1, 4, 3) << endl;
     
+    // Test edge cases for 2D prefix sum
+    vector<vector<int>> empty_matrix = {};
+    auto empty_prefix = ps.build2DPrefixSum(empty_matrix);
+    cout << "Empty matrix sum: " << ps.rangeSum2D(empty_prefix, 0, 0, 0, 0) << endl;
+
+    vector<vector<int>> zero_col_matrix = {{}, {}};
+    auto zero_col_prefix = ps.build2DPrefixSum(zero_col_matrix);
+    cout << "Zero-column matrix sum: " << ps.rangeSum2D(zero_col_prefix, 0, 0, 1, 0) << endl;
+
+    vector<vector<int>> single_cell_matrix = {{5}};
+    auto single_cell_prefix = ps.build2DPrefixSum(single_cell_matrix);
+    cout << "Single cell sum: " << ps.rangeSum2D(single_cell_prefix, 0, 0, 0, 0) << endl;
+
     return 0;
 }
