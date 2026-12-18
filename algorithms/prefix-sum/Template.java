@@ -42,11 +42,11 @@ public class Template {
         }
         
         // Subarray sum equals K
-        public static int subarraySum(int[] nums, int k) {
+        public static long subarraySum(int[] nums, int k) {
             Map<Integer, Integer> prefixCount = new HashMap<>();
             prefixCount.put(0, 1);
             
-            int count = 0;
+            long count = 0;
             int prefixSum = 0;
             
             for (int num : nums) {
@@ -60,11 +60,11 @@ public class Template {
         }
         
         // Subarray sum divisible by K
-        public static int subarraysDivByK(int[] nums, int k) {
+        public static long subarraysDivByK(int[] nums, int k) {
             Map<Integer, Integer> remainderCount = new HashMap<>();
             remainderCount.put(0, 1);
             
-            int count = 0;
+            long count = 0;
             int prefixSum = 0;
             
             for (int num : nums) {
@@ -147,11 +147,11 @@ public class Template {
         }
         
         // Count number of nice subarrays
-        public static int numberOfSubarrays(int[] nums, int k) {
+        public static long numberOfSubarrays(int[] nums, int k) {
             Map<Integer, Integer> count = new HashMap<>();
             count.put(0, 1);
             
-            int result = 0;
+            long result = 0;
             int oddCount = 0;
             
             for (int num : nums) {
@@ -223,10 +223,11 @@ public class Template {
     }
 
     // LeetCode 560: Subarray Sum Equals K
-    public static int subarraySum(int[] nums, int k) {
+    public static long subarraySum(int[] nums, int k) {
         Map<Integer, Integer> prefixCount = new HashMap<>();
         prefixCount.put(0, 1);
-        int count = 0, prefixSum = 0;
+        long count = 0;
+        int prefixSum = 0;
         for (int num : nums) {
             prefixSum += num;
             if (prefixCount.containsKey(prefixSum - k)) {
@@ -268,5 +269,9 @@ public class Template {
         };
         int[][] prefix2D = PrefixSum.build2DPrefixSum(matrix);
         System.out.println("2D range sum: " + PrefixSum.rangeSum2D(prefix2D, 2, 1, 4, 3));
+
+        // Test large case (overflow check)
+        int[] largeNums = new int[100000];
+        System.out.println("Large test (10^5 zeros, sum 0): " + PrefixSum.subarraySum(largeNums, 0));
     }
 }
